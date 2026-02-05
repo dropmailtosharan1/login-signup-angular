@@ -1,0 +1,79 @@
+<div class="flex justify-content-center align-items-center min-h-screen">
+  <mat-card style="width: 400px;">
+    <mat-card-title>Register</mat-card-title>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+
+      <!-- Full Name -->
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Full Name</mat-label>
+        <input matInput formControlName="fullName" />
+
+        <mat-error *ngIf="fullName.invalid && (fullName.dirty || fullName.touched)">
+          Full name is required
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Email -->
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" />
+
+        <mat-error *ngIf="email.invalid && (email.dirty || email.touched)">
+          <span *ngIf="email.errors?.['required']">Email is required</span>
+          <span *ngIf="email.errors?.['pattern']">Email is invalid</span>
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Password -->
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Password</mat-label>
+        <input
+          matInput
+          type="password"
+          formControlName="password"
+        />
+
+        <mat-error *ngIf="password.invalid && (password.dirty || password.touched)">
+          Password is required
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Confirm Password -->
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Confirm Password</mat-label>
+        <input
+          matInput
+          type="password"
+          formControlName="confirmPassword"
+        />
+
+        <mat-error *ngIf="confirmPassword.invalid && (confirmPassword.dirty || confirmPassword.touched)">
+          Confirm Password is required
+        </mat-error>
+
+        <mat-error *ngIf="registerForm.hasError('passwordMismatch') 
+          && password.valid && confirmPassword.valid">
+          Password mismatch
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Submit -->
+      <button
+        mat-raised-button
+        color="primary"
+        class="w-full"
+        type="submit"
+        [disabled]="registerForm.invalid"
+      >
+        Register
+      </button>
+
+      <div class="mt-2">
+        Already a member?
+        <a routerLink="/login">Login</a>
+      </div>
+
+    </form>
+  </mat-card>
+</div>
